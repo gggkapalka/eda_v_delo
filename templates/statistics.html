@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Статистика — ЕдаВДело{% endblock %}
+{% block content %}
+<h1 class="h2 mb-4">Статистика проекта</h1>
+<div class="row g-3">
+    <div class="col-md-4"><div class="stat-card"><div class="stat-value">{{ stats.total_batches }}</div><div class="text-muted">Всего опубликовано партий</div></div></div>
+    <div class="col-md-4"><div class="stat-card"><div class="stat-value">{{ stats.saved_kg|float|round(3) }}</div><div class="text-muted">Килограммов доставлено</div></div></div>
+    <div class="col-md-4"><div class="stat-card"><div class="stat-value">{{ stats.delivered_batches }}</div><div class="text-muted">Партий доставлено</div></div></div>
+</div>
+<p class="text-muted mt-3">В статистику спасённой еды включаются только партии со статусом «delivered».</p>
+{% endblock %}

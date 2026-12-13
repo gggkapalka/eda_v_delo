@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Мои получения — ЕдаВДело{% endblock %}
+{% block content %}
+<h1 class="h2 mb-2">Мои получения</h1>
+<p class="text-muted mb-4">Здесь можно указать адрес передачи, подтвердить получение продуктов и посмотреть историю.</p>
+<div class="form-card wide-card mb-4">
+    <h2 class="h5">Мой адрес</h2>
+    <form method="post" action="{{ url_for('my_deliveries') }}">
+        <div class="mb-3">
+            <label class="form-label" for="address">Адрес, по которому волонтёр передаст продукты</label>
+            <input class="form-control" id="address" name="address" maxlength="255" required value="{{ address }}">
+        </div>
+        <button class="btn btn-success" type="submit">Сохранить адрес</button>
+    </form>
+</div>
+<h2 class="h4 mb-3">Ожидают подтверждения</h2>
+{% set pending = deliveries|selectattr('reservation_status', 'equalto', 'awaiting_confirmation')|list %}
+{% if pending %}
+<div class="row g-3 mb-4">
+    {% for item in pending %}
+    <div class="col-lg-6">
+        <div class="card h-100 shadow-sm"><div class="card-body">
+            <span class="badge text-bg-warning mb-2">Ожидает подтверждения</span>
+            <h3 class="h5">{{ item.title }}</h3>
+            <p class="mb-1"><strong>Вес:</strong> {{ item.weight_kg }} кг</p>
+            <p class="mb-1"><strong>Магазин:</strong> {{ item.shop_name }}</p>
+            <p class="mb-1"><strong>Волонтёр:</strong> {{ item.volunteer_name }} ({{ item.volunteer_phone }})</p>
+            <p class="mb-3"><strong>Передача отмечена:</strong> {{ item.handover_at.strftime('%d.%m.%Y %H:%M') if item.handover_at else '—' }}</p>
+            <form method="post" action="{{ url_for('confirm_delivery', reservation_id=item.reservation_id) }}">
+                <button class="btn btn-success" type="submit">Подтвердить получение</button>
+            </form>
+            <p class="form-text mt-2 mb-0">Нажимайте только после того, как действительно получили продукты.</p>
+        </div></div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state mb-4"><p class="mb-0">Пока нет передач, ожидающих подтверждения.</p></div>
+{% endif %}
+<h2 class="h4 mb-3">Передачи, которые не состоялись</h2>
+{% set expired = deliveries|selectattr('reservation_status', 'equalto', 'expired')|list %}
+{% if expired %}
+<div class="table-responsive mb-4">
+    <table class="table table-striped align-middle">
+        <thead><tr><th>Продукт</th><th>Вес</th><th>Магазин</th><th>Волонтёр</th><th>Срок годности</th><th>Статус</th></tr></thead>
+        <tbody>
+        {% for item in expired %}
+        <tr>
+            <td>{{ item.title }}</td>
+            <td>{{ item.weight_kg }} кг</td>
+            <td>{{ item.shop_name }}</td>
+            <td>{{ item.volunteer_name }}</td>
+            <td>{{ item.expires_at.strftime('%d.%m.%Y %H:%M') }}</td>
+            <td><span class="badge text-bg-danger">Срок годности истёк, передача отменена</span></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state mb-4"><p class="mb-0">Нет передач, отменённых из-за истечения срока годности.</p></div>
+{% endif %}
+<h2 class="h4 mb-3">История полученных продуктов</h2>
+{% set completed = deliveries|selectattr('reservation_status', 'equalto', 'completed')|list %}
+{% if completed %}
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead><tr><th>Продукт</th><th>Вес</th><th>Магазин</th><th>Волонтёр</th><th>Дата получения</th></tr></thead>
+        <tbody>
+        {% for item in completed %}
+            <tr>
+                <td>{{ item.title }}</td>
+                <td>{{ item.weight_kg }} кг</td>
+                <td>{{ item.shop_name }}</td>
+                <td>{{ item.volunteer_name }}</td>
+                <td>{{ item.delivered_at.strftime('%d.%m.%Y %H:%M') if item.delivered_at else '—' }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state"><p class="mb-0">История полученных продуктов пока пуста.</p></div>
+{% endif %}
+{% endblock %}

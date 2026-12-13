@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Главная — ЕдаВДело{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 rounded-4 mb-4">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold">Еда не должна пропадать</h1>
+            <p class="lead">Магазины публикуют продукты с истекающим сроком годности, волонтёры забирают их и передают получателям, а получатели подтверждают факт передачи.</p>
+            <a class="btn btn-success btn-lg" href="{{ url_for('batches') }}">Посмотреть партии</a>
+            {% if not session.get('user_id') %}
+                <a class="btn btn-outline-success btn-lg ms-2" href="{{ url_for('register') }}">Присоединиться</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+<div class="row g-3">
+    <div class="col-md-4"><div class="info-card h-100"><h3>Магазины</h3><p>Публикуют доступные партии продуктов и отслеживают их статус.</p></div></div>
+    <div class="col-md-4"><div class="info-card h-100"><h3>Волонтёры</h3><p>Бронируют продукты, забирают их у магазинов и передают выбранным получателям.</p></div></div>
+    <div class="col-md-4"><div class="info-card h-100"><h3>Получатели</h3><p>Указывают адрес передачи, подтверждают получение и просматривают историю продуктов.</p></div></div>
+</div>
+{% endblock %}

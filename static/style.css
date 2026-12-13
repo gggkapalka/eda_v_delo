@@ -1,0 +1,48 @@
+body {
+    min-height: 100vh;
+    background: #f5f7f5;
+}
+
+.hero {
+    background: #e8f4eb;
+}
+
+.info-card,
+.form-card,
+.stat-card,
+.empty-state {
+    background: #fff;
+    border: 1px solid #e3e9e4;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.info-card h3 {
+    color: #198754;
+    font-size: 1.25rem;
+}
+
+.form-card {
+    max-width: 480px;
+}
+
+.form-card.wide-card {
+    max-width: 720px;
+}
+
+.stat-card {
+    text-align: center;
+    height: 100%;
+}
+
+.stat-value {
+    color: #198754;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 48px 24px;
+}

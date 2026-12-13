@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Доступ запрещён — ЕдаВДело{% endblock %}
+{% block content %}
+<div class="empty-state"><h1 class="h3">403 — Доступ запрещён</h1><p>{{ message }}</p><a href="{{ url_for('index') }}">На главную</a></div>
+{% endblock %}

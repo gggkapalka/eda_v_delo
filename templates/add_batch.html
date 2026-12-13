@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Добавить партию — ЕдаВДело{% endblock %}
+{% block content %}
+<div class="form-card mx-auto wide-card">
+    <h1 class="h3 mb-4">Опубликовать партию еды</h1>
+    <form method="post">
+        <div class="mb-3"><label class="form-label" for="title">Название</label><input class="form-control" id="title" name="title" maxlength="150" required value="{{ request.form.get('title', '') }}"></div>
+        <div class="mb-3"><label class="form-label" for="category_id">Категория</label>
+            <select class="form-select" id="category_id" name="category_id" required>
+                <option value="">Выберите категорию</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}" {% if request.form.get('category_id') == category.id|string %}selected{% endif %}>{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3"><label class="form-label" for="description">Описание</label><textarea class="form-control" id="description" name="description" rows="3">{{ request.form.get('description', '') }}</textarea></div>
+        <div class="row">
+            <div class="col-md-6 mb-3"><label class="form-label" for="weight_kg">Вес, кг</label><input class="form-control" type="number" id="weight_kg" name="weight_kg" min="0.001" step="0.001" required value="{{ request.form.get('weight_kg', '') }}"></div>
+            <div class="col-md-6 mb-3"><label class="form-label" for="expires_at">Срок годности</label><input class="form-control" type="datetime-local" id="expires_at" name="expires_at" required value="{{ request.form.get('expires_at', '') }}"></div>
+        </div>
+        <div class="mb-3"><label class="form-label" for="pickup_address">Адрес получения</label><input class="form-control" id="pickup_address" name="pickup_address" maxlength="255" required value="{{ request.form.get('pickup_address', '') }}"></div>
+        <button class="btn btn-success w-100" type="submit">Опубликовать</button>
+    </form>
+</div>
+{% endblock %}
